@@ -1,3 +1,4 @@
+import React from 'react'
 import { useState, useEffect, useContext } from 'react';
 import axios from 'axios';
 import { AuthContext } from '../context/AuthContext';
@@ -27,14 +28,14 @@ const Services = () => {
       navigate('/login');
       return;
     }
-    
+
     try {
       const res = await axios.post(`${API_URL}/bookings.php`, {
         service_id: selectedService.id,
         booking_date: bookingDate,
         booking_time: bookingTime
       }, { withCredentials: true });
-      
+
       if (res.data.success) {
         setMessage('Booking successful!');
         setSelectedService(null);
@@ -52,9 +53,9 @@ const Services = () => {
   return (
     <div className="max-w-7xl mx-auto px-4 py-12 page-transition">
       <h1 className="text-3xl font-bold text-gray-900 mb-8 animate-slide-up">Our Services</h1>
-      
+
       {message && <div className="mb-4 p-4 bg-green-100 text-green-700 rounded animate-fade-in">{message}</div>}
-      
+
       {categories.map((category, index) => (
         <div key={category} className="mb-12 animate-slide-up" style={{ animationDelay: `${index * 100}ms` }}>
           <h2 className="text-2xl font-semibold text-gray-800 mb-6 border-b pb-2">{category}</h2>
@@ -72,13 +73,13 @@ const Services = () => {
                     <span className="text-primary font-bold text-lg">${service.price}</span>
                   </div>
                   <div className="mt-4 flex space-x-2">
-                    <Link 
+                    <Link
                       to={`/services/${service.id}`}
                       className="flex-1 bg-gray-200 text-gray-800 py-2 rounded text-center hover:bg-gray-300 transition"
                     >
                       Details
                     </Link>
-                    <button 
+                    <button
                       onClick={() => setSelectedService(service)}
                       className="flex-1 bg-primary text-white py-2 rounded hover:bg-red-700 transition"
                     >

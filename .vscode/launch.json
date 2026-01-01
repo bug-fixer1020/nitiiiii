@@ -1,0 +1,19 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "chrome",
+            "request": "launch",
+            "name": "Launch Chrome against localhost",
+            "url": "http://localhost:5173",
+            "webRoot": "${workspaceFolder}/frontend/src"
+        },
+        {
+            "type": "pwa-node",
+            "request": "launch",
+            "name": "Debug Backend (PHP - requires Xdebug)",
+            "program": "${workspaceFolder}/backend/index.php",
+            "runtimeExecutable": "php"
+        }
+    ]
+}

@@ -58,8 +58,8 @@ const DashboardCharts = ({ bookings = [] }) => {
         {/* Service Popularity */}
         <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
           <h3 className="text-lg font-medium text-gray-700 mb-4">Most Popular Services</h3>
-          <div className="h-80">
-            <ResponsiveContainer width="100%" height="100%">
+          <div className="h-80 w-full" style={{ minHeight: '320px' }}>
+            <ResponsiveContainer width="100%" height="100%" minWidth={0}>
               <BarChart data={serviceData} layout="vertical" margin={{ left: 40 }}>
                 <CartesianGrid strokeDasharray="3 3" horizontal={false} />
                 <XAxis type="number" />
@@ -75,8 +75,8 @@ const DashboardCharts = ({ bookings = [] }) => {
         {/* Booking Status */}
         <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
           <h3 className="text-lg font-medium text-gray-700 mb-4">Booking Status Distribution</h3>
-          <div className="h-80">
-            <ResponsiveContainer width="100%" height="100%">
+          <div className="h-80 w-full" style={{ minHeight: '320px' }}>
+            <ResponsiveContainer width="100%" height="100%" minWidth={0}>
               <PieChart>
                 <Pie
                   data={statusData}
@@ -101,8 +101,8 @@ const DashboardCharts = ({ bookings = [] }) => {
         {/* Bookings Trend */}
         <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 lg:col-span-2">
           <h3 className="text-lg font-medium text-gray-700 mb-4">Booking Trends (Last 30 Days)</h3>
-          <div className="h-80">
-            <ResponsiveContainer width="100%" height="100%">
+          <div className="h-80 w-full" style={{ minHeight: '320px' }}>
+            <ResponsiveContainer width="100%" height="100%" minWidth={0}>
               <LineChart data={bookingsPerDay}>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} />
                 <XAxis dataKey="date" />
